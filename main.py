@@ -26,6 +26,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
+    # Read the entry back and prove the gate would accept it: UTF-8 text
+    # of 1 to 1000 characters, not only white space.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    check_gate(written, 1000)
+    assert written == RECIPE, "written entry differs from the recipe"
 
 
 if __name__ == "__main__":
